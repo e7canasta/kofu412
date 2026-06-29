@@ -1,0 +1,16 @@
+[package]
+name = "mana-annotate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Draw detection boxes, segmentation masks and poses on image frames"
+readme = "README.md"
+keywords = ["computer-vision", "annotation", "visualization", "image", "detection"]
+categories = ["computer-vision", "visualization", "multimedia::images"]
+
+[dependencies]
+image.workspace = true
+imageproc.workspace = true
+mana-geometry.workspace = true
+ab_glyph = "0.2"

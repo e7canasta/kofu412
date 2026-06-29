@@ -1,0 +1,12 @@
+[package]
+name = "mana-geometry"
+version.workspace = true
+edition.workspace = true
+description = "Spatial geometry commons: IoU, NMS, bbox transforms, coordinate utils"
+
+[dependencies]
+mana-types.workspace = true
+vernier-mask = "0.2"
+thiserror.workspace = true
+
+[dev-dependencies]

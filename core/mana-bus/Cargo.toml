@@ -1,0 +1,24 @@
+[package]
+name = "mana-bus"
+version = "0.1.0"
+edition = "2021"
+description = "Typed pub/sub message bus — iceoryx2 transport with HeaderTail wire pattern"
+license = "Apache-2.0"
+
+[dependencies]
+bytemuck.workspace = true
+iceoryx2.workspace = true
+mana-types.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+serde = { workspace = true, optional = true }
+
+[features]
+# TOML-deserializable QoS config (`QosConfig`). The core `QosProfile` mechanism
+# is always serde-free; only the config-parsing helper is gated, so components
+# that parse `[qos]` enable this feature.
+serde = ["dep:serde"]
+
+[dev-dependencies]
+anyhow.workspace = true
+toml.workspace = true

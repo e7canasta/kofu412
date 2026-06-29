@@ -1,0 +1,17 @@
+[package]
+name = "mana-pulse"
+version.workspace = true
+edition.workspace = true
+description = "System observability collector — counters and histograms for the mana operating system"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-bus.workspace = true
+mana-utils.workspace = true
+iceoryx2.workspace = true
+tracing.workspace = true
+bytemuck.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

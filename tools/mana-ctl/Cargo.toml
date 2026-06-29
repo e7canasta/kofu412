@@ -1,0 +1,22 @@
+[package]
+name = "mana-ctl"
+version.workspace = true
+edition.workspace = true
+description = "Control plane: status, restart, stop — health dashboard for mana pipelines"
+
+[[bin]]
+name = "mana-ctl"
+path = "src/main.rs"
+
+[dependencies]
+mana-bus = { workspace = true }
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-pulse.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+mana-utils.workspace = true
+serde_json.workspace = true

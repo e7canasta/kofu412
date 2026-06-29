@@ -1,0 +1,13 @@
+[package]
+name = "mana-image"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Image preprocessing (resize, letterbox, NCHW) and segmentation mask utilities (contour, connected components, rasterization)"
+readme = "README.md"
+keywords = ["computer-vision", "preprocessing", "letterbox", "segmentation", "image"]
+categories = ["computer-vision", "multimedia::images"]
+
+[dependencies]
+image.workspace = true

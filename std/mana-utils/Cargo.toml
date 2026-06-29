@@ -1,0 +1,8 @@
+[package]
+name = "mana-utils"
+version.workspace = true
+edition.workspace = true
+description = "Shared utilities: Ctrl-C handler, shutdown signal, etc."
+
+[dependencies]
+tokio = { workspace = true, features = ["signal"] }

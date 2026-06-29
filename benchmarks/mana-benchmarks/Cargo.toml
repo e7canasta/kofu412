@@ -1,0 +1,25 @@
+[package]
+name = "mana-benchmarks"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Reference benchmarks for Mana tracking, inference, and pipeline latency"
+
+[[bench]]
+name = "tracking_metrics"
+harness = false
+
+[[bench]]
+name = "pipeline_latency"
+harness = false
+
+[dependencies]
+mana-track = { path = "../../subsystems/bed-monitor/mana-track" }
+mana-types = { path = "../../core/mana-types" }
+mana-pulse = { path = "../../core/mana-pulse" }
+
+criterion = { version = "0.5", features = ["html_reports"] }
+bytemuck = "1"
+
+[lib]
+path = "src/lib.rs"

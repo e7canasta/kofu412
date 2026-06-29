@@ -1,0 +1,45 @@
+[package]
+name = "mana-track"
+version.workspace = true
+edition.workspace = true
+description = "Object tracker: DetectionBatchV1 → TrackedDetectionBatchV1 over iceoryx2"
+
+[features]
+default = []
+signal-primitives = ["mana-signal"]
+standalone = ["dep:mana-ort", "dep:mana-driver", "dep:mana-runtime", "dep:mana-yolo", "dep:mana-image", "dep:mana-annotate", "dep:image", "dep:serde_json"]
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-bus = { workspace = true, features = ["serde"] }
+mana-pulse.workspace = true
+mana-component.workspace = true
+mana-signal = { workspace = true, optional = true }
+bytemuck.workspace = true
+iceoryx2.workspace = true
+clap.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+
+# Standalone test binary deps (behind "standalone" feature to keep service lean)
+mana-ort = { workspace = true, optional = true }
+mana-driver = { workspace = true, optional = true }
+mana-runtime = { workspace = true, optional = true }
+mana-yolo = { workspace = true, optional = true }
+mana-image = { workspace = true, optional = true }
+mana-annotate = { workspace = true, optional = true }
+image = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[[bin]]
+name = "mana-track"
+path = "src/main.rs"
+required-features = []
+
+[[bin]]
+name = "mana-track-standalone"
+path = "src/standalone.rs"
+required-features = ["standalone"]

@@ -1,0 +1,12 @@
+[package]
+name = "mana-ort"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared ONNX Runtime session: load model, run inference, extract tensors"
+
+[dependencies]
+mana-driver.workspace = true
+ort.workspace = true
+tracing.workspace = true
+anyhow.workspace = true

@@ -1,0 +1,43 @@
+[package]
+name = "mana-inference"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Unified inference engine: one binary that mounts a Driver + Dialect chosen by stream TOML policy."
+
+# Enabling `openvino` pulls the OpenVINO backend (system runtime needed at run time).
+[features]
+default = []
+openvino = ["mana-openvino/openvino"]
+
+[lib]
+name = "mana_inference"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mana-inference"
+path = "src/main.rs"
+
+[[bin]]
+name = "mana-inference-standalone"
+path = "src/standalone.rs"
+
+[dependencies]
+mana-bus = { workspace = true }
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-runtime.workspace = true
+mana-pulse.workspace = true
+mana-component.workspace = true
+mana-driver.workspace = true
+mana-ort.workspace = true
+mana-openvino.workspace = true
+mana-yolo = { path = "../mana-yolo" }
+mana-yolo26 = { path = "../mana-yolo26" }
+mana-rfdetr = { path = "../mana-rfdetr" }
+iceoryx2.workspace = true
+ort.workspace = true
+image.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

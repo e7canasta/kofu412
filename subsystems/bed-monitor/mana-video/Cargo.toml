@@ -1,0 +1,12 @@
+[package]
+name = "mana-video"
+version.workspace = true
+edition.workspace = true
+description = "Video decoding commons: FrameDecoder trait, RawFrameReader"
+
+[dependencies]
+mana-types.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+serde.workspace = true
+toml.workspace = true

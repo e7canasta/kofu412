@@ -1,0 +1,24 @@
+[package]
+name = "mana-openvino"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OpenVINO backend for the Driver plane: OpenVinoSession implements mana-driver::InferenceDriver."
+
+[lib]
+name = "mana_openvino"
+path = "src/lib.rs"
+
+# The OpenVINO runtime is a SYSTEM dependency (links the OpenVINO C API), so the
+# real backend is feature-gated. Without `--features openvino` this crate compiles
+# to (near) nothing and the default `cargo build --workspace` needs no extra libs.
+[features]
+default = []
+openvino = ["dep:openvino", "dep:half"]
+
+[dependencies]
+mana-driver.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+openvino = { version = "0.11", optional = true }
+half = { version = "2", optional = true }

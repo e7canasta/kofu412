@@ -1,0 +1,18 @@
+[package]
+name = "mana-node"
+version.workspace = true
+edition.workspace = true
+description = "Process lifecycle introspection: list running nodes from /Pulse"
+
+[[bin]]
+name = "mana-node"
+path = "src/main.rs"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-pulse.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+mana-utils.workspace = true

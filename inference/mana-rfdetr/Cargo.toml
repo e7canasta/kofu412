@@ -1,0 +1,36 @@
+[package]
+name = "mana-rfdetr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "RF-DETR end-to-end decode for detect/segment/pose. Third inference family."
+
+[lib]
+name = "mana_rfdetr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mana-rfdetr-standalone"
+path = "src/standalone.rs"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-geometry.workspace = true
+mana-decode-common.workspace = true
+mana-driver.workspace = true
+mana-ort.workspace = true
+mana-image.workspace = true
+mana-annotate.workspace = true
+mana-runtime.workspace = true
+iceoryx2.workspace = true
+ort.workspace = true
+image.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+base64 = "0.22"
+ndarray = "0.17"

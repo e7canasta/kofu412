@@ -1,0 +1,20 @@
+[package]
+name = "mana-topic"
+version.workspace = true
+edition.workspace = true
+description = "Service introspection and monitoring: list, echo, hz, info"
+
+[[bin]]
+name = "mana-topic"
+path = "src/main.rs"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+iceoryx2.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+mana-utils.workspace = true
+serde_json.workspace = true
+bytemuck.workspace = true

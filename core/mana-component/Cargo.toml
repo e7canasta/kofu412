@@ -1,0 +1,17 @@
+[package]
+name = "mana-component"
+version.workspace = true
+edition.workspace = true
+description = "Managed component lifecycle contract — trait + standard run loop for mana pipeline components"
+
+[dependencies]
+mana-bus.workspace = true
+mana-pulse.workspace = true
+mana-types.workspace = true
+iceoryx2.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

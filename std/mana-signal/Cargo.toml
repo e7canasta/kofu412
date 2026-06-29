@@ -1,0 +1,10 @@
+[package]
+name = "mana-signal"
+version = "0.1.0"
+edition = "2021"
+description = "PLC-grade timers & signal-conditioning primitives (kernel, domain-free)"
+license = "Apache-2.0"
+repository = "https://github.com/anomalyco/mana-bed-monitor"
+
+[dependencies]
+libm.workspace = true

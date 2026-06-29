@@ -1,0 +1,18 @@
+[package]
+name = "mana-decode-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared standalone decode utilities (class names, ROI, OBB, annotation) for all inference families"
+
+[lib]
+name = "mana_decode_common"
+path = "src/lib.rs"
+
+[dependencies]
+mana-geometry.workspace = true
+mana-annotate.workspace = true
+mana-runtime.workspace = true
+image.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

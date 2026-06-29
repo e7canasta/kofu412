@@ -1,0 +1,27 @@
+[package]
+name = "mana-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared vision service runtime: iceoryx2 superloop + ORT + metadata. Used by all family crates."
+
+[lib]
+name = "mana_runtime"
+path = "src/lib.rs"
+
+[dependencies]
+# iceoryx2 feature: mana-runtime publishes typed POD messages (HeartbeatV1) and its
+# Dialect::Output bound requires the iceoryx2 ZeroCopySend impls from mana-types.
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-driver.workspace = true
+mana-pulse.workspace = true
+mana-bus.workspace = true
+mana-ort.workspace = true
+mana-image.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+ort.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_yaml = "0.9"

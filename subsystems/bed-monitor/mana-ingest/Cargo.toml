@@ -1,0 +1,32 @@
+[package]
+name = "mana-ingest"
+version.workspace = true
+edition.workspace = true
+description = "Video source ingestion: RTSP or file → iceoryx2 Frame publisher"
+
+[features]
+default = []
+# VA-API hardware-accelerated H.264 decode (Intel iGPU).
+# Requires: libva, intel-media-driver, /dev/dri/renderD128.
+# On AMD Ryzen / systems without Intel iGPU: omit this feature.
+vaapi = []
+
+[dependencies]
+mana-types.workspace = true
+mana-video.workspace = true
+mana-pulse.workspace = true
+mana-component.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+bytemuck.workspace = true
+iceoryx2.workspace = true
+retina.workspace = true
+ffmpeg-next.workspace = true
+url.workspace = true
+futures.workspace = true
+clap.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+tokio.workspace = true

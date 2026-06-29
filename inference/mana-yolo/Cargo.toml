@@ -1,0 +1,43 @@
+[package]
+name = "mana-yolo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Classic YOLO decode (yolo8–yolo11) for detect/pose/segment. Family crate with per-task bins."
+
+[lib]
+name = "mana_yolo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mana-yolo-standalone"
+path = "src/standalone.rs"
+
+[features]
+default = []
+# Lets `mana-yolo-standalone --backend openvino` run the FP16 IR path.
+openvino = ["dep:mana-openvino", "mana-openvino/openvino"]
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-geometry.workspace = true
+mana-decode-common.workspace = true
+mana-driver.workspace = true
+mana-ort.workspace = true
+mana-openvino = { workspace = true, optional = true }
+mana-image.workspace = true
+mana-annotate.workspace = true
+mana-runtime.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+iceoryx2.workspace = true
+ort.workspace = true
+image.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+base64 = "0.22"
+ndarray = "0.17"

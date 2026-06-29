@@ -1,0 +1,13 @@
+[package]
+name = "mana-driver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Inference backend seam (the Driver plane): the trait the engine mounts ONNX/OpenVINO/TensorRT onto."
+
+[lib]
+name = "mana_driver"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
